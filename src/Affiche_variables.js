@@ -1,26 +1,29 @@
-import React from "react";
+import React, { useState } from "react";
 
 const Affiche_variables = ({login, mdp}) => {
-    const login_logged = false;
-    const mdp_logged = false;
-  return(
-    <div>
-        <input placeholder="login">{login}</input>
-        <input placeholder="mdp">{mdp}</input>
-        <button>Valider</button>
+    const [login_const, setLogin] = useState(login);
+    const [mdp_const, setMdp] = useState(mdp);
 
-        {login_logged ?(
+    const changeText = () =>{
+        
+        {document.getElementById("login") ?(
            <p>login ?</p>
         ):(
             <p>rien</p>
         )}
         
-        {mdp_logged ?(
+        {document.getElementById("mdp") ?(
            <p>MDP ?</p>
         ):(
             <p>rien</p>
         )}
-        
+    };
+
+  return(
+    <div>
+        <input placeholder="login" id = "login"></input>
+        <input placeholder="mdp" id = "mdp"></input>
+        <button onClick={changeText}>Valider</button>
     </div>
   );
 }
