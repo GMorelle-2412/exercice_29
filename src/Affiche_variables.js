@@ -1,32 +1,16 @@
-import React, { useState } from "react";
+import React from "react";
 
-const Affiche_variables = () => {
-    const [getLogin, setLogin] = useState("");
-    const [getMdp, setMdp] = useState("");
-    const [getAffiche, setAfficher] = useState("");
-
-    const fonctionSetLogin = (event) => setLogin(event.target.value);
-    
-    const fonctionSetMdp = (event) => setMdp(event.target.value);
-
-    const chargeText = () => {
-        setAfficher(
-            <div>
-                <p>Login : {getLogin || "rien"}</p>
-                <p>mot de passe : {getMdp || "rien"}</p>
-            </div>
-        );
-    };
+const AfficheVariables = () => {
+    const login = "tata";
+    const mdp = "1234455";
 
     return (
         <div>
-            <h2>Affiche_variable</h2>
-            <input placeholder="login" onChange={fonctionSetLogin}/>
-            <input placeholder="mdp" onChange={fonctionSetMdp}/>
-            <button onClick={chargeText}>Valider</button>
-            {getAffiche}
+            <h2>Affiche_variables</h2>
+            <p>Login : {login}</p>
+            <p>Mot de passe : {mdp}</p>
         </div>
     );
 };
 
-export default Affiche_variables;
+export default AfficheVariables;

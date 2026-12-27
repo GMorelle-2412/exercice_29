@@ -1,41 +1,18 @@
-import React, { Component } from "react";
+import React from "react";
 
-class ClassAffiche extends Component {
-    constructor(props) {
-        super(props);
-        this.state = {
-            login: "",
-            mdp: "",
-            afficher: ""
-        };
-    }
-
-    setLogin = (event) => this.setState({ login: event.target.value });
-    
-    setMdp = (event) => this.setState({ mdp: event.target.value });
-
-    chargeText = () => {
-        this.setState({
-            afficher: (
-                <div>
-                    <p>Login : {this.state.login || "rien"}</p>
-                    <p>mot de passe : {this.state.mdp || "rien"}</p>
-                </div>
-            )
-        });
+const AfficheObjet = () => {
+    const utilisateur = {
+        login: "toto",   
+        mdp: "1234484"       
     };
 
-    render() {
-        return (
-            <div>
-                <h2>Affiche_object</h2>
-                <input placeholder="login" onChange={this.setLogin}/>
-                <input placeholder="mdp" onChange={this.setMdp}/>
-                <button onClick={this.chargeText}>Valider</button>
-                {this.state.afficher}
-            </div>
-        );
-    }
-}
+    return (
+        <div>
+            <h2>Affiche_object</h2>
+            <p>Login : {utilisateur.login}</p>
+            <p>Mot de passe : {utilisateur.mdp}</p>
+        </div>
+    );
+};
 
-export default ClassAffiche;
+export default AfficheObjet;
